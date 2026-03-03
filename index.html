@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Envío de Artículos - PeerReview</title>
+    <title>Envío de Artículos - PeerReview PWA</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,8 +12,10 @@
     <div class="container">
         <header>
             <h1>PeerReview Pro</h1>
-            <p>Portal del Editor Científico</p>
+            <p>Portal del Editor Científico (Offline-First)</p>
         </header>
+
+        <div id="feedback" class="hidden"></div>
 
         <section class="card">
             <h2>Enviar Nuevo Manuscrito</h2>
@@ -38,7 +40,7 @@
             </form>
         </section>
     </div>
-    <script src="script.js"></script>
+    <script type="module" src="src/ui/app.js"></script>
 </body>
 
 </html>

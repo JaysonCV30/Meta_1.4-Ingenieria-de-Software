@@ -86,3 +86,16 @@ button:hover {
 @media (max-width: 480px) {
     .card { padding: 1.5rem; }
 }
+
+#feedback {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.hidden {
+    display: none;
+}
