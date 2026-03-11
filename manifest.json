@@ -1,0 +1,38 @@
+{
+  "name": "Gestor de Artículos",
+  "short_name": "GestArt",
+  "description": "Portal del Editor Científico con soporte Offline",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#2c3e50",
+  "theme_color": "#3498db",
+  "icons": [
+    {
+      "src": "iconos/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "iconos/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "iconos/screen-escritorio.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Panel de Gestión de Manuscritos"
+    },
+    {
+      "src": "iconos/screen-celular.jpg",
+      "sizes": "400x800",
+      "type": "image/jpg",
+      "label": "Vista móvil del Gestor"
+    }
+  ]
+}

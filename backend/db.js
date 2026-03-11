@@ -1,11 +1,13 @@
-const mariadb = require('mariadb');
+const mysql = require('mysql2/promise'); // Usamos /promise para poder usar async/await
 
-const pool = mariadb.createPool({
-    host: 'localhost', 
-    user: 'root',      // Cambia esto si tu usuario de MariaDB es distinto
-    password: '',      // Pon tu contraseña si tienes una
+const pool = mysql.createPool({
+    host: 'localhost',
+    user: 'root',
+    password: 'JayCV30603', 
     database: 'peer_review_db',
-    connectionLimit: 5
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
 });
 
 module.exports = pool;

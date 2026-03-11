@@ -15,9 +15,10 @@ body {
     padding: 20px;
 }
 
+/* 1. EL CONTENEDOR PRINCIPAL AHORA ES GRANDE PARA LOS EDITORES */
 .container {
     width: 100%;
-    max-width: 500px;
+    max-width: 1400px; /* Antes era 500px. Lo abrimos para el panel gigante */
 }
 
 header {
@@ -32,28 +33,27 @@ header {
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
+/* 2. EL FORMULARIO SIEMPRE SE QUEDA DE 500px EN EL CENTRO */
+#submit-section {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
 h2 {
     margin-top: 0;
     color: var(--primary-color);
     font-size: 1.5rem;
 }
 
-.form-group {
-    margin-bottom: 1.2rem;
-}
-
-label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 600;
-}
+.form-group { margin-bottom: 1.2rem; }
+label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
 
 input {
     width: 100%;
     padding: 0.8rem;
     border: 1px solid #ddd;
     border-radius: 6px;
-    box-sizing: border-box; /* Asegura que el padding no afecte el ancho */
+    box-sizing: border-box;
     font-size: 1rem;
 }
 
@@ -76,16 +76,9 @@ button {
     transition: background 0.3s ease;
 }
 
-button:hover {
-    background-color: #2980b9;
-}
+button:hover { background-color: #2980b9; }
 
 .hidden { display: none; }
-
-/* Responsividad */
-@media (max-width: 480px) {
-    .card { padding: 1.5rem; }
-}
 
 #feedback {
     padding: 1rem;
@@ -96,6 +89,136 @@ button:hover {
     transition: all 0.3s ease;
 }
 
-.hidden {
-    display: none;
+/* ==========================================
+   3. PANEL GRANDE: EDITORES Y REVISORES
+   ========================================== */
+.dashboard-section, #dashboard-section {
+    margin-top: 2rem;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    max-height: 75vh;
+    overflow-y: auto;
+    border-top: 4px solid var(--accent-color);
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Rejilla de artículos (Grid) */
+.articles-grid, #articlesList {
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* Crea columnas automáticamente */
+}
+
+/* Scrollbar del panel grande */
+#dashboard-section::-webkit-scrollbar { width: 10px; }
+#dashboard-section::-webkit-scrollbar-track { background: #f8f9fa; border-radius: 5px; }
+#dashboard-section::-webkit-scrollbar-thumb { background: #bdc3c7; border-radius: 5px; }
+#dashboard-section::-webkit-scrollbar-thumb:hover { background: #5a6268; }
+
+/* Tarjetas de artículos */
+.article-card {
+    background: #fff;
+    border: 1px solid #e1e4e8;
+    padding: 1.2rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    border-left: 5px solid #bdc3c7;
+}
+
+.article-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* ==========================================
+   4. ESTILOS DE ESTADOS (JTBD), BOTONES Y ALERTAS
+   ========================================== */
+.status-badge {
+    float: right;
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-pending_sync { background-color: #fef9e7; color: #915e00; border: 1px solid #915e00; }
+.status-received { background-color: #ebf5fb; color: #3498db; }
+.status-review { background-color: #e8f8f5; color: #1abc9c; }
+.status-aceptado { background: #27ae60 !important; }
+.status-rechazado { background: #e74c3c !important; }
+
+.btn-small { margin-top: 10px; padding: 0.5rem 1rem; font-size: 0.85rem; background-color: #ecf0f1; color: var(--primary-color); width: auto; }
+.btn-small:hover { background-color: #dee2e6; }
+
+.empty-msg { text-align: center; color: #5a6268; font-style: italic; padding: 2rem; }
+
+@keyframes spin { 100% { transform:rotate(360deg); } }
+.syncing { animation: spin 1s linear infinite; }
+
+.review-controls { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+.review-controls textarea { width: 100%; padding: 5px; border-radius: 4px; border: 1px solid #ccc; }
+.btn-group { display: flex; gap: 10px; }
+.btn-approve { background: #27ae60; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; flex: 1; }
+.btn-reject { background: #e74c3c; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; flex: 1; }
+.comments-box { background: #f9f9f9; border-left: 4px solid #3498db; padding: 8px; margin: 10px 0; font-style: italic; }
+
+.status-rechazado + .article-info .comments-box { border-left-color: #e74c3c; background-color: #fdf2f2; }
+
+/* Estilos para el Editor */
+.editor-alert { background-color: #ffeaa7; color: #d35400; padding: 8px; border-left: 5px solid #e74c3c; font-weight: bold; margin-bottom: 10px; border-radius: 4px; }
+.editor-actions .btn-group { display: flex; gap: 10px; margin-top: 10px; }
+.btn-primary { background: #2980b9; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; flex: 1; }
+.btn-secondary { background: #5a6268; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; flex: 1; }
+
+/* ==========================================
+   5. EXCEPCIÓN: MODO AUTOR (Panel flotante derecho)
+   ========================================== */
+.author-layout { display: block; }
+
+.author-layout #dashboard-section,
+.author-layout .dashboard-section {
+    position: fixed;   
+    top: 80px;         
+    right: 20px;       
+    width: 420px;      
+    bottom: 20px;      
+    margin: 0;         
+    padding: 15px;
+    border-radius: 12px;
+    background: transparent;
+    border-top: none;
+    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.05); 
+}
+
+/* En modo autor quitamos la cuadrícula y lo hacemos lista vertical */
+.author-layout #articlesList,
+.author-layout .articles-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Responsividad general */
+@media (max-width: 1100px) {
+    .author-layout #dashboard-section, .author-layout .dashboard-section {
+        position: static;
+        width: 100%;
+        margin-top: 30px;
+        max-height: 50vh;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+}
+
+@media (max-width: 480px) {
+    .card { padding: 1.5rem; }
+    .articles-grid, #articlesList { grid-template-columns: 1fr; }
 }
